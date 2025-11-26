@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProductSale1.Data;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,5 +25,10 @@ namespace ProductSale1.Pages
         {
             InitializeComponent();
         }
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            FrameApp.frmObj.GoBack();
+        }
     }
+
 }

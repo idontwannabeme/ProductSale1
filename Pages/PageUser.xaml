@@ -9,6 +9,6 @@
       Title="PageUser">
 
     <Grid>
-        
+        <Button x:Name="BtnBack" Content="Назад" Width="50" Height="25" Background="Transparent" BorderBrush="Transparent" Click="BtnBack_Click" VerticalAlignment="Top" HorizontalAlignment="Right"/>
     </Grid>
 </Page>

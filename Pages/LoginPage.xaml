@@ -5,23 +5,64 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ProductSale1.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage">
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="LoginPage"
+      Loaded="Page_Loaded">
 
     <Grid>
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Основная форма авторизации -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Text="Введите логин:" Width="150"/>
-                <TextBox Name="TxbLogin"/>
+                <TextBox Name="TxbLogin" Width="200"/>
             </StackPanel>
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5,0,5,0">
                 <TextBlock Text="Введите пароль:" Width="150"/>
-                <PasswordBox Name="PsbPassword"/>
+                <PasswordBox Name="PsbPassword" Width="200"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,5,0">
-                <Button Name="BtnLogin" Margin="5,0,5,5" Content="Войти" Click="BtnLogin_Click"/>
-                <Button Name="BtnReg" Margin="0,0,5,5" Content="Регистрация " Click="BtnReg_Click"/>
+                <Button Name="BtnLogin" Margin="5,0,5,5" Content="Войти" Click="BtnLogin_Click" Width="80"/>
+                <Button Name="BtnReg" Margin="0,0,5,5" Content="Регистрация" Click="BtnReg_Click" Width="80"/>
             </StackPanel>
+
+            <!-- Статус блокировки -->
+            <TextBlock Name="TxtBlockStatus" Foreground="Red" FontWeight="Bold" TextAlignment="Center" Margin="10"/>
         </StackPanel>
+
+        <!-- Капча-пазл -->
+        <Border Grid.Row="1" Name="CaptchaBorder" Background="#F0F0F0" BorderBrush="Gray" BorderThickness="1" 
+                Margin="20" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+                <TextBlock Text="Соберите пазл из 4 фрагментов" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+
+                <!-- Исходное изображение (миниатюра для подсказки) -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <TextBlock Text="Образец: " VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <Image Name="OriginalImagePreview" Width="100" Height="75" Stretch="Uniform"/>
+                </StackPanel>
+
+                <!-- Контейнер для пазла -->
+                <Border BorderBrush="Black" BorderThickness="1" Background="White" Padding="5">
+                    <Canvas Name="PuzzleCanvas" Width="210" Height="160" Background="LightGray"/>
+                </Border>
+
+                <!-- Контейнер для фрагментов -->
+                <TextBlock Text="Перетащите фрагменты на поле выше:" Margin="0,10,0,5"/>
+                <WrapPanel Name="PiecesPanel" HorizontalAlignment="Center" Margin="0,5,0,10" Height="80"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Name="BtnCheckPuzzle" Content="Проверить" Click="BtnCheckPuzzle_Click" Margin="5" Width="80"/>
+                    <Button Name="BtnResetPuzzle" Content="Сбросить" Click="BtnResetPuzzle_Click" Margin="5" Width="80"/>
+                </StackPanel>
+
+                <TextBlock Name="TxtPuzzleStatus" TextAlignment="Center" Margin="0,5,0,0" FontWeight="Bold"/>
+                <TextBlock Name="TxtAttempts" TextAlignment="Center" Margin="0,2,0,0" Foreground="Gray"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>
